@@ -17,10 +17,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     
     <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <style>
-        /* --- CSS Reset & Global Styles --- */
         :root {
             --bg-dark-blue: #0D1B2A;
             --bg-surface: #1B263B;
@@ -28,307 +27,57 @@
             --accent-gold: #FFD23F;
             --text-primary: #E0E1DD;
             --text-secondary: #A9B4C2;
-            --danger-color: #FF595E;
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-dark-blue);
-            color: var(--text-primary);
-            line-height: 1.7;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-        }
-
-        h1, h2, h3, h4 {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 800;
-            color: var(--text-primary);
-        }
-
-        h2.section-title {
-            font-size: 2.8rem;
-            text-align: center;
-            margin-bottom: 3rem;
-            color: var(--primary-teal);
-        }
-        
-        h2.section-title i {
-            margin-right: 1rem;
-        }
-
-        /* --- Header & Navigation --- */
-        .header {
-            background-color: rgba(27, 38, 59, 0.8);
-            backdrop-filter: blur(10px);
-            padding: 1.5rem 0;
-            position: sticky;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            border-bottom: 1px solid var(--bg-surface);
-        }
-
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .nav-logo {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: var(--primary-teal);
-        }
-        
-        .nav-logo i {
-            margin-right: 0.5rem;
-        }
-
-        .nav-menu {
-            list-style: none;
-            display: flex;
-            gap: 2rem;
-        }
-
-        .nav-link {
-            color: var(--text-primary);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1rem;
-            transition: color 0.3s ease;
-        }
-
-        .nav-link:hover {
-            color: var(--primary-teal);
-        }
-        
-        .nav-toggle {
-            display: none; /* For mobile */
-            font-size: 1.8rem;
-            color: var(--primary-teal);
-            cursor: pointer;
-        }
-
-        /* --- Hero Section --- */
-        .hero {
-            padding: 6rem 0;
-            text-align: center;
-        }
-        
-        .hero h1 {
-            font-size: 4rem;
-            background: linear-gradient(45deg, var(--primary-teal), var(--accent-gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 1rem;
-        }
-        
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 700px;
-            margin: 0 auto 2rem auto;
-            color: var(--text-secondary);
-        }
-        
-        .btn {
-            display: inline-block;
-            padding: 1rem 2.5rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .btn-primary {
-            background-color: var(--primary-teal);
-            color: var(--bg-dark-blue);
-        }
-        
-        .btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(65, 234, 212, 0.2);
-        }
-
-        /* --- Section Styling --- */
-        .section {
-            padding: 6rem 0;
-        }
-        
-        .section-dark {
-            background-color: var(--bg-surface);
-        }
-
-        /* --- Product Grid --- */
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .product-card {
-            background-color: var(--bg-dark-blue);
-            border: 1px solid var(--bg-surface);
-            border-radius: 12px;
-            padding: 2rem;
-            text-align: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        
-        .product-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
-            border-color: var(--primary-teal);
-        }
-
-        .product-icon {
-            font-size: 3rem;
-            color: var(--accent-gold);
-            margin-bottom: 1rem;
-        }
-
-        .product-title {
-            font-size: 1.5rem;
-            color: var(--text-primary);
-            margin-bottom: 0.5rem;
-        }
-
-        .product-price {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary-teal);
-            margin-bottom: 1.5rem;
-        }
-        
-        .btn-order {
-            background: none;
-            border: 2px solid var(--primary-teal);
-            color: var(--primary-teal);
-            width: 100%;
-            cursor: pointer;
-        }
-        
-        .btn-order:hover {
-            background-color: var(--primary-teal);
-            color: var(--bg-dark-blue);
-            box-shadow: 0 8px 15px rgba(65, 234, 212, 0.2);
-        }
-
-        /* --- How to Order Section --- */
-        .order-steps {
-            display: flex;
-            justify-content: space-around;
-            gap: 2rem;
-            text-align: center;
-        }
-        
-        .step {
-            max-width: 300px;
-        }
-        
-        .step-icon {
-            font-size: 3.5rem;
-            color: var(--accent-gold);
-            margin-bottom: 1.5rem;
-        }
-        
-        .step h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: var(--primary-teal);
-        }
-
-        /* --- Location & Map Section --- */
-        .location-content {
-            display: flex;
-            gap: 3rem;
-            align-items: center;
-        }
-        
-        .location-details {
-            flex: 1;
-        }
-        
-        .location-details p {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            margin-bottom: 1rem;
-        }
-        
-        .location-details .address {
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-        
-        .map-placeholder {
-            flex: 1;
-            height: 400px;
-            border-radius: 12px;
-            background-color: var(--bg-surface);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 1.2rem;
-            color: var(--text-secondary);
-            text-align: center;
-            border: 2px dashed var(--text-secondary);
-        }
-        
-        /* --- Footer --- */
-        .footer {
-            background-color: var(--bg-surface);
-            padding: 4rem 0;
-            text-align: center;
-        }
-        
-        .footer p {
-            color: var(--text-secondary);
-        }
-        
-        .footer .nav-logo {
-            margin-bottom: 1.5rem;
-            display: inline-block;
-        }
-
-        /* --- Responsive Design --- */
-        @media (max-width: 768px) {
-            .nav-menu {
-                display: none; /* Hide menu on mobile */
-            }
-            .nav-toggle {
-                display: block; /* Show hamburger icon */
-            }
-            .hero h1 { font-size: 3rem; }
-            h2.section-title { font-size: 2.2rem; }
-            .order-steps, .location-content { flex-direction: column; }
-            .map-placeholder { width: 100%; }
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-dark-blue); color: var(--text-primary); line-height: 1.7; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--text-primary); }
+        h2.section-title { font-size: 2.8rem; text-align: center; margin-bottom: 3rem; color: var(--primary-teal); }
+        h2.section-title i { margin-right: 1rem; }
+        h3.product-category-title { font-size: 1.8rem; text-align: center; margin-top: 4rem; margin-bottom: 2rem; border-bottom: 2px solid var(--accent-gold); display: inline-block; position: relative; left: 50%; transform: translateX(-50%); padding-bottom: 0.5rem; }
+        .header { background-color: rgba(27, 38, 59, 0.8); backdrop-filter: blur(10px); padding: 1.5rem 0; position: sticky; top: 0; width: 100%; z-index: 1000; border-bottom: 1px solid var(--bg-surface); }
+        .navbar { display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo { font-family: 'Montserrat', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--primary-teal); text-decoration: none; }
+        .nav-logo i { margin-right: 0.5rem; }
+        .nav-menu { list-style: none; display: flex; gap: 2rem; }
+        .nav-link { color: var(--text-primary); text-decoration: none; font-weight: 600; font-size: 1rem; transition: color 0.3s ease; }
+        .nav-link:hover { color: var(--primary-teal); }
+        .nav-toggle { display: none; font-size: 1.8rem; color: var(--primary-teal); cursor: pointer; }
+        .hero { padding: 6rem 0; text-align: center; }
+        .hero h1 { font-size: 4rem; background: linear-gradient(45deg, var(--primary-teal), var(--accent-gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem; }
+        .hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto 2rem auto; color: var(--text-secondary); }
+        .btn { display: inline-block; padding: 1rem 2.5rem; border-radius: 50px; text-decoration: none; font-weight: 700; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .btn-primary { background-color: var(--primary-teal); color: var(--bg-dark-blue); }
+        .btn:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(65, 234, 212, 0.2); }
+        .section { padding: 6rem 0; }
+        .section-dark { background-color: var(--bg-surface); }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; }
+        .product-card { background-color: var(--bg-dark-blue); border: 1px solid var(--bg-surface); border-radius: 12px; padding: 1.5rem; text-align: center; transition: transform 0.3s ease, box-shadow 0.3s ease; display: flex; flex-direction: column; justify-content: space-between; }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.2); border-color: var(--primary-teal); }
+        .product-title { font-size: 1.3rem; color: var(--text-primary); margin-bottom: 0.5rem; font-weight: 600; }
+        .product-price { font-size: 1.5rem; font-weight: 700; color: var(--primary-teal); margin-bottom: 1.5rem; }
+        .btn-order { background: none; border: 2px solid var(--primary-teal); color: var(--primary-teal); width: 100%; cursor: pointer; padding: 0.8rem 1.5rem; border-radius: 50px; font-weight: 600; transition: all 0.3s ease; margin-top: 1rem; }
+        .btn-order:hover { background-color: var(--primary-teal); color: var(--bg-dark-blue); box-shadow: 0 8px 15px rgba(65, 234, 212, 0.2); }
+        .order-steps { display: flex; justify-content: space-around; gap: 2rem; text-align: center; margin-top: 4rem; }
+        .step { max-width: 300px; }
+        .step-icon { font-size: 3.5rem; color: var(--accent-gold); margin-bottom: 1.5rem; }
+        .step h3 { font-size: 1.5rem; margin-bottom: 1rem; color: var(--primary-teal); }
+        .location-content { display: flex; gap: 3rem; align-items: center; margin-top: 4rem; }
+        .location-details { flex: 1; }
+        .map-container { flex: 1; height: 400px; border-radius: 12px; overflow: hidden; }
+        .map-container iframe { width: 100%; height: 100%; border: 0; }
+        .footer { background-color: #0D1B2A; padding: 4rem 0; text-align: center; border-top: 1px solid var(--bg-surface); }
+        @media (max-width: 768px) { .nav-menu { display: none; } .nav-toggle { display: block; } .hero h1 { font-size: 3rem; } h2.section-title { font-size: 2.2rem; } .order-steps, .location-content { flex-direction: column; } .map-container { width: 100%; height: 350px; } }
     </style>
 </head>
 <body>
 
-    <!-- Header & Navigasi -->
     <header class="header">
         <div class="container navbar">
             <a href="#" class="nav-logo"><i class="fas fa-gamepad"></i> Nabila Shop</a>
             <ul class="nav-menu">
-                <li><a href="#produk" class="nav-link">Produk</a></li>
+                <li><a href="#produk" class="nav-link">Katalog Produk</a></li>
                 <li><a href="#cara-pesan" class="nav-link">Cara Pesan</a></li>
                 <li><a href="#lokasi" class="nav-link">Lokasi Kami</a></li>
             </ul>
@@ -337,113 +86,126 @@
     </header>
 
     <main>
-        <!-- Hero Section -->
         <section class="hero container">
             <h1>Top Up Game Instan & Terpercaya</h1>
             <p>Dapatkan diamond untuk Mobile Legends, Free Fire, dan game favoritmu lainnya dengan harga terbaik di Jakarta Barat. Proses kilat, transaksi aman, 100% legal.</p>
-            <a href="#produk" class="btn btn-primary">Lihat Daftar Harga</a>
+            <a href="#produk" class="btn btn-primary">Lihat Katalog Lengkap</a>
         </section>
 
-        <!-- Product Section -->
         <section id="produk" class="section section-dark">
             <div class="container">
-                <h2 class="section-title"><i class="fas fa-gem"></i> Daftar Produk Unggulan</h2>
+                <h2 class="section-title"><i class="fas fa-gem"></i> Katalog Produk Lengkap</h2>
                 
-                <h3>Mobile Legends: Bang Bang</h3>
-                <div class="product-grid" style="margin-top: 1.5rem; margin-bottom: 4rem;">
-                    <!-- Contoh Produk -->
-                    <div class="product-card">
-                        <div class="product-icon">💎</div>
-                        <h4 class="product-title">85 Diamonds</h4>
-                        <p class="product-price">Rp 21.850</p>
-                        <button class="btn btn-order" onclick="orderProduct('MLBB', '85 Diamonds', 'Rp 21.850')">Pesan Sekarang</button>
-                    </div>
-                    <div class="product-card">
-                        <div class="product-icon">💎</div>
-                        <h4 class="product-title">296 Diamonds</h4>
-                        <p class="product-price">Rp 76.000</p>
-                        <button class="btn btn-order" onclick="orderProduct('MLBB', '296 Diamonds', 'Rp 76.000')">Pesan Sekarang</button>
-                    </div>
-                    <div class="product-card">
-                        <div class="product-icon">💎</div>
-                        <h4 class="product-title">2010 Diamonds</h4>
-                        <p class="product-price">Rp 475.000</p>
-                        <button class="btn btn-order" onclick="orderProduct('MLBB', '2010 Diamonds', 'Rp 475.000')">Pesan Sekarang</button>
-                    </div>
+                <h3 class="product-category-title">💎PROMO! Mlbb FLASH SALE 🔥</h3>
+                <div class="product-grid">
+                    <div class="product-card"><h4 class="product-title">💎 100 Diamond</h4><p class="product-price">Rp. 20.400</p><button class="btn-order" onclick="orderProduct('MLBB Flash Sale', '100 Diamond', 'Rp. 20.400')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 300 Diamond</h4><p class="product-price">Rp. 60.400</p><button class="btn-order" onclick="orderProduct('MLBB Flash Sale', '300 Diamond', 'Rp. 60.400')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 500 Diamond</h4><p class="product-price">Rp. 105.700</p><button class="btn-order" onclick="orderProduct('MLBB Flash Sale', '500 Diamond', 'Rp. 105.700')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 1000 Diamond</h4><p class="product-price">Rp. 203.000</p><button class="btn-order" onclick="orderProduct('MLBB Flash Sale', '1000 Diamond', 'Rp. 203.000')">Pesan</button></div>
                 </div>
 
-                <h3>Free Fire</h3>
-                <div class="product-grid" style="margin-top: 1.5rem;">
-                    <div class="product-card">
-                        <div class="product-icon">🔥</div>
-                        <h4 class="product-title">140 Diamonds</h4>
-                        <p class="product-price">Rp 20.000</p>
-                        <button class="btn btn-order" onclick="orderProduct('Free Fire', '140 Diamonds', 'Rp 20.000')">Pesan Sekarang</button>
-                    </div>
-                    <div class="product-card">
-                        <div class="product-icon">🔥</div>
-                        <h4 class="product-title">720 Diamonds</h4>
-                        <p class="product-price">Rp 100.000</p>
-                        <button class="btn btn-order" onclick="orderProduct('Free Fire', '720 Diamonds', 'Rp 100.000')">Pesan Sekarang</button>
-                    </div>
-                    <div class="product-card">
-                        <div class="product-icon">🔥</div>
-                        <h4 class="product-title">3640 Diamonds</h4>
-                        <p class="product-price">Rp 500.000</p>
-                        <button class="btn btn-order" onclick="orderProduct('Free Fire', '3640 Diamonds', 'Rp 500.000')">Pesan Sekarang</button>
-                    </div>
+                <h3 class="product-category-title">✨PROMO! INSTAN Mlbb Pasti UNTUNG ! 🛒</h3>
+                <div class="product-grid">
+                    <div class="product-card"><h4 class="product-title">💎 3 Diamond</h4><p class="product-price">Rp. 1.200</p><button class="btn-order" onclick="orderProduct('MLBB Instan', '3 Diamond', 'Rp. 1.200')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 5 Diamond</h4><p class="product-price">Rp. 1.500</p><button class="btn-order" onclick="orderProduct('MLBB Instan', '5 Diamond', 'Rp. 1.500')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 12 Diamond</h4><p class="product-price">Rp. 3.400</p><button class="btn-order" onclick="orderProduct('MLBB Instan', '12 Diamond', 'Rp. 3.400')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 19 Diamond</h4><p class="product-price">Rp. 5.300</p><button class="btn-order" onclick="orderProduct('MLBB Instan', '19 Diamond', 'Rp. 5.300')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 28 Diamond</h4><p class="product-price">Rp. 7.600</p><button class="btn-order" onclick="orderProduct('MLBB Instan', '28 Diamond', 'Rp. 7.600')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 44 Diamond</h4><p class="product-price">Rp. 11.400</p><button class="btn-order" onclick="orderProduct('MLBB Instan', '44 Diamond', 'Rp. 11.400')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 59 Diamond</h4><p class="product-price">Rp. 15.200</p><button class="btn-order" onclick="orderProduct('MLBB Instan', '59 Diamond', 'Rp. 15.200')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 85 Diamond</h4><p class="product-price">Rp. 21.850</p><button class="btn-order" onclick="orderProduct('MLBB Instan', '85 Diamond', 'Rp. 21.850')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 170 Diamond</h4><p class="product-price">Rp. 43.800</p><button class="btn-order" onclick="orderProduct('MLBB Instan', '170 Diamond', 'Rp. 43.800')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 240 Diamond</h4><p class="product-price">Rp. 61.800</p><button class="btn-order" onclick="orderProduct('MLBB Instan', '240 Diamond', 'Rp. 61.800')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 296 Diamond</h4><p class="product-price">Rp. 76.000</p><button class="btn-order" onclick="orderProduct('MLBB Instan', '296 Diamond', 'Rp. 76.000')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 408 Diamond</h4><p class="product-price">Rp. 104.000</p><button class="btn-order" onclick="orderProduct('MLBB Instan', '408 Diamond', 'Rp. 104.000')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 568 Diamond</h4><p class="product-price">Rp. 142.500</p><button class="btn-order" onclick="orderProduct('MLBB Instan', '568 Diamond', 'Rp. 142.500')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 875 Diamond</h4><p class="product-price">Rp. 218.500</p><button class="btn-order" onclick="orderProduct('MLBB Instan', '875 Diamond', 'Rp. 218.500')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 2010 Diamond</h4><p class="product-price">Rp. 475.000</p><button class="btn-order" onclick="orderProduct('MLBB Instan', '2010 Diamond', 'Rp. 475.000')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 4830 Diamond</h4><p class="product-price">Rp. 1.140.000</p><button class="btn-order" onclick="orderProduct('MLBB Instan', '4830 Diamond', 'Rp. 1.140.000')">Pesan</button></div>
+                </div>
+
+                <h3 class="product-category-title">🏁PROMO! REGULER Profit TOPUP Mlbb 🛒</h3>
+                <div class="product-grid">
+                    <div class="product-card"><h4 class="product-title">💎 3 Diamond</h4><p class="product-price">Rp. 3.200</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '3 Diamond', 'Rp. 3.200')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 5 Diamond</h4><p class="product-price">Rp. 3.600</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '5 Diamond', 'Rp. 3.600')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 10 Diamond</h4><p class="product-price">Rp. 4.900</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '10 Diamond', 'Rp. 4.900')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 12 Diamond</h4><p class="product-price">Rp. 6.700</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '12 Diamond', 'Rp. 6.700')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 14 Diamond</h4><p class="product-price">Rp. 7.400</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '14 Diamond', 'Rp. 7.400')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 18 Diamond</h4><p class="product-price">Rp. 8.600</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '18 Diamond', 'Rp. 8.600')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 19 Diamond</h4><p class="product-price">Rp. 9.600</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '19 Diamond', 'Rp. 9.600')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 28 Diamond</h4><p class="product-price">Rp. 11.700</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '28 Diamond', 'Rp. 11.700')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 36 Diamond</h4><p class="product-price">Rp. 13.500</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '36 Diamond', 'Rp. 13.500')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 44 Diamond</h4><p class="product-price">Rp. 15.700</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '44 Diamond', 'Rp. 15.700')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 46 Diamond</h4><p class="product-price">Rp. 16.700</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '46 Diamond', 'Rp. 16.700')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 54 Diamond</h4><p class="product-price">Rp. 19.000</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '54 Diamond', 'Rp. 19.000')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 74 Diamond</h4><p class="product-price">Rp. 23.700</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '74 Diamond', 'Rp. 23.700')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 85 Diamond</h4><p class="product-price">Rp. 26.300</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '85 Diamond', 'Rp. 26.300')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 88 Diamond</h4><p class="product-price">Rp. 27.400</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '88 Diamond', 'Rp. 27.400')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 110 Diamond</h4><p class="product-price">Rp. 32.400</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '110 Diamond', 'Rp. 32.400')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 113 Diamond</h4><p class="product-price">Rp. 33.600</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '113 Diamond', 'Rp. 33.600')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 184 Diamond</h4><p class="product-price">Rp. 51.000</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '184 Diamond', 'Rp. 51.000')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 222 Diamond</h4><p class="product-price">Rp. 62.500</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '222 Diamond', 'Rp. 62.500')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 240 Diamond</h4><p class="product-price">Rp. 66.700</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '240 Diamond', 'Rp. 66.700')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 258 Diamond</h4><p class="product-price">Rp. 71.500</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '258 Diamond', 'Rp. 71.500')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 277 Diamond</h4><p class="product-price">Rp. 75.400</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '277 Diamond', 'Rp. 75.400')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 284 Diamond</h4><p class="product-price">Rp. 76.600</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '284 Diamond', 'Rp. 76.600')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 296 Diamond</h4><p class="product-price">Rp. 79.900</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '296 Diamond', 'Rp. 79.900')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 301 Diamond</h4><p class="product-price">Rp. 81.500</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '301 Diamond', 'Rp. 81.500')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 356 Diamond</h4><p class="product-price">Rp. 98.500</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '356 Diamond', 'Rp. 98.500')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 408 Diamond</h4><p class="product-price">Rp. 109.500</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '408 Diamond', 'Rp. 109.500')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 518 Diamond</h4><p class="product-price">Rp. 138.900</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '518 Diamond', 'Rp. 138.900')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 601 Diamond</h4><p class="product-price">Rp. 159.700</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '601 Diamond', 'Rp. 159.700')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 938 Diamond</h4><p class="product-price">Rp. 248.501</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '938 Diamond', 'Rp. 248.501')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 1159 Diamond</h4><p class="product-price">Rp. 298.900</p><button class="btn-order" onclick="orderProduct('MLBB Reguler', '1159 Diamond', 'Rp. 298.900')">Pesan</button></div>
+                </div>
+
+                <h3 class="product-category-title">📢PROMO! TOPUP Diamond Free Fire 💰🛒</h3>
+                <div class="product-grid">
+                    <div class="product-card"><h4 class="product-title">💎 5 Diamond</h4><p class="product-price">Rp. 1.000</p><button class="btn-order" onclick="orderProduct('Free Fire', '5 Diamond', 'Rp. 1.000')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 12 Diamond</h4><p class="product-price">Rp. 2.000</p><button class="btn-order" onclick="orderProduct('Free Fire', '12 Diamond', 'Rp. 2.000')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 50 Diamond</h4><p class="product-price">Rp. 8.000</p><button class="btn-order" onclick="orderProduct('Free Fire', '50 Diamond', 'Rp. 8.000')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 70 Diamond</h4><p class="product-price">Rp. 10.000</p><button class="btn-order" onclick="orderProduct('Free Fire', '70 Diamond', 'Rp. 10.000')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 140 Diamond</h4><p class="product-price">Rp. 20.000</p><button class="btn-order" onclick="orderProduct('Free Fire', '140 Diamond', 'Rp. 20.000')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 355 Diamond</h4><p class="product-price">Rp. 50.000</p><button class="btn-order" onclick="orderProduct('Free Fire', '355 Diamond', 'Rp. 50.000')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 720 Diamond</h4><p class="product-price">Rp. 100.000</p><button class="btn-order" onclick="orderProduct('Free Fire', '720 Diamond', 'Rp. 100.000')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 1450 Diamond</h4><p class="product-price">Rp. 200.000</p><button class="btn-order" onclick="orderProduct('Free Fire', '1450 Diamond', 'Rp. 200.000')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 2180 Diamond</h4><p class="product-price">Rp. 300.000</p><button class="btn-order" onclick="orderProduct('Free Fire', '2180 Diamond', 'Rp. 300.000')">Pesan</button></div>
+                    <div class="product-card"><h4 class="product-title">💎 3640 Diamond</h4><p class="product-price">Rp. 500.000</p><button class="btn-order" onclick="orderProduct('Free Fire', '3640 Diamond', 'Rp. 500.000')">Pesan</button></div>
                 </div>
             </div>
         </section>
         
-        <!-- How to Order Section -->
         <section id="cara-pesan" class="section">
             <div class="container">
                 <h2 class="section-title"><i class="fas fa-tasks"></i> 3 Langkah Mudah Pemesanan</h2>
                 <div class="order-steps">
-                    <div class="step">
-                        <div class="step-icon"><i class="fas fa-mouse-pointer"></i></div>
-                        <h3>1. Pilih Produk</h3>
-                        <p>Isi ID Game Anda, lalu pilih nominal top up yang diinginkan dan klik 'Pesan Sekarang'.</p>
-                    </div>
-                    <div class="step">
-                        <div class="step-icon"><i class="fab fa-whatsapp"></i></div>
-                        <h3>2. Hubungi Admin</h3>
-                        <p>Anda akan diarahkan ke WhatsApp. Kirim format pesanan yang sudah otomatis terisi.</p>
-                    </div>
-                    <div class="step">
-                        <div class="step-icon"><i class="fas fa-rocket"></i></div>
-                        <h3>3. Proses & Selesai</h3>
-                        <p>Lakukan pembayaran sesuai instruksi admin dan diamond akan langsung masuk ke akun Anda!</p>
-                    </div>
+                    <div class="step"><div class="step-icon"><i class="fas fa-mouse-pointer"></i></div><h3>1. Pilih Produk</h3><p>Pilih nominal top up yang Anda inginkan, lalu klik tombol 'Pesan'.</p></div>
+                    <div class="step"><div class="step-icon"><i class="fab fa-whatsapp"></i></div><h3>2. Isi Data & Kirim</h3><p>Isi ID Game Anda pada notifikasi yang muncul, lalu Anda akan diarahkan ke WhatsApp untuk mengirim pesanan.</p></div>
+                    <div class="step"><div class="step-icon"><i class="fas fa-rocket"></i></div><h3>3. Proses & Selesai</h3><p>Lakukan pembayaran sesuai instruksi admin dan diamond akan langsung masuk ke akun Anda!</p></div>
                 </div>
             </div>
         </section>
 
-        <!-- Location & Map Section -->
         <section id="lokasi" class="section section-dark">
             <div class="container">
                 <h2 class="section-title"><i class="fas fa-map-marker-alt"></i> Kunjungi Toko Kami</h2>
                 <div class="location-content">
                     <div class="location-details">
                         <h3>Alamat Lengkap</h3>
-                        <p class="address">Jl. Jaya 25, RT.1/RW.1, Cengkareng Barat, Kecamatan Cengkareng, Kota Jakarta Barat, Daerah Khusus Ibukota Jakarta 11730</p>
+                        <p><strong>Jl. Jaya 25, RT.1/RW.1, Cengkareng Barat, Kecamatan Cengkareng, Kota Jakarta Barat, 11730</strong></p>
                         <h3>Patokan</h3>
                         <p>Lokasi kami sangat mudah ditemukan, berada di dekat <strong>SMP Negeri 249 Jakarta</strong>.</p>
                         <h3>Metode Pembayaran</h3>
                         <p>Kami menerima pembayaran melalui <strong>GOPAY (0895340205302)</strong> atau bayar tunai di tempat.</p>
                     </div>
-                    <!-- ===== TEMPAT UNTUK MEMASANG KODE GOOGLE MAPS ANDA ===== -->
-                    <div class="map-placeholder">
-                        <p><strong>Peta Google akan ditampilkan di sini.</strong><br>Silakan pasang kode embed Google Maps Anda di dalam div ini.</p>
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.820301099238!2d106.7335608747498!3d-6.154687393833216!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f7c34533f563%3A0x3b1c534c058448de!2sJl.%20Jaya%2025%2C%20RT.1%2FRW.1%2C%20Cengkareng%20Bar.%2C%20Kecamatan%20Cengkareng%2C%20Kota%20Jakarta%20Barat%2C%20Daerah%20Khusus%20Ibukota%20Jakarta%2011730!5e0!3m2!1sid!2sid!4v1722496538053!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                     </div>
-                    <!-- ========================================================== -->
                 </div>
             </div>
         </section>
     </main>
     
-    <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <a href="#" class="nav-logo"><i class="fas fa-gamepad"></i> Nabila Shop</a>
@@ -452,29 +214,30 @@
     </footer>
 
     <script>
-        // Fungsi untuk mengarahkan ke WhatsApp dengan detail produk
-        function orderProduct(game, productName, productPrice) {
-            const adminPhone = '6285810526151'; // Nomor WhatsApp Admin (gunakan 62, bukan 0)
-            const userId = prompt(`Masukkan ID Akun Game ${game} Anda:`);
-            
+        function orderProduct(category, productName, productPrice) {
+            const adminPhone = '6285810526151'; // Ganti dengan nomor WA Admin yang benar
+            const game = category.includes('MLBB') ? 'Mobile Legends' : 'Free Fire';
+
+            const userId = prompt(`Masukkan ID Akun ${game} Anda:`);
             if (!userId) {
                 alert('Pemesanan dibatalkan. Anda harus mengisi ID Akun.');
                 return;
             }
 
-            // Izinkan input Zone ID, tapi opsional
-            let zoneId = prompt(`Masukkan Zone ID (jika ada, lewati jika tidak ada):`);
-            zoneId = zoneId ? ` (${zoneId})` : '';
+            let zoneId = '';
+            if (game === 'Mobile Legends') {
+                zoneId = prompt(`Masukkan Zone ID (Contoh: 1234). Lewati jika tidak ada.`);
+                zoneId = zoneId ? ` (${zoneId})` : '';
+            }
 
             const message = `Halo Admin Nabila Shop, saya mau pesan:\n\n` +
-                          `*Game:* ${game}\n` +
+                          `*Kategori:* ${category}\n` +
                           `*Produk:* ${productName}\n` +
                           `*Harga:* ${productPrice}\n` +
                           `*ID Akun:* ${userId}${zoneId}\n\n` +
                           `Mohon info untuk proses pembayarannya. Terima kasih!`;
 
             const whatsappURL = `https://api.whatsapp.com/send?phone=${adminPhone}&text=${encodeURIComponent(message)}`;
-            
             window.open(whatsappURL, '_blank');
         }
     </script>
